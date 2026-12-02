@@ -3,79 +3,64 @@
 **The British College (Leeds Beckett University) · Sudan Pudasaini**
 
 ```
-Progress: [████████████░░░░░░] Step 2 of 3 (In Progress)
+Progress: [██████████████████] Step 3 of 3 (In Progress)
 ```
 
 ---
 
-## 🎉 Step 1 Completed!
-Great job! Your baseline constructor and classification tests are passing with full branch coverage.
+## 🎉 Step 2 Completed!
+Outstanding! You utilized `@ParameterizedTest` with `@CsvSource` data tables to expose and resolve both calculation defects in the codebase.
 
 ---
 
-## 🌿 Branching for Step 2
+## 🌿 Branching for Step 3
 
-Create your feature branch for Step 2:
+Create your feature branch for Step 3:
 
 ```bash
 git checkout main
 git pull origin main
-git checkout -b feature/step2-bug-hunting
+git checkout -b feature/step3-edge-cases
 ```
 
 ---
 
-## 📝 Step 2: Parameterized Tests & Bug Hunting
+## 📝 Step 3: Boundary Value Analysis & Code Coverage
 
-Writing separate test methods for every numerical combination leads to bloated test suites. Modern JUnit 5 provides **Parameterized Tests** using `@ParameterizedTest` and `@CsvSource` to run a single test method across dozens of test fixtures.
+Professional software testing is incomplete without testing **boundary conditions** and **invalid inputs**. What happens if negative numbers are passed to triangle side setters?
 
-Open [`src/test/java/testing/Step2ParameterizedCalculationsTest.java`](src/test/java/testing/Step2ParameterizedCalculationsTest.java).
+Open [`src/test/java/testing/Step3EdgeCasesAndCoverageTest.java`](src/test/java/testing/Step3EdgeCasesAndCoverageTest.java).
 
-### Your Step 2 Tasks:
+### Your Step 3 Tasks:
 
-1. **Run the Parameterized Tests against the existing code:**
+1. **Verify Negative Side Length Conversion:**
+   * Test that negative values passed into constructors or `setSides()` are safely normalized using `Math.abs()`.
+   * For example, `new Triangle(-10, 10, 10)` should produce side lengths `10, 10, 10` and classify as Equilateral.
+
+2. **Verify Two-Side and One-Side Mutators:**
+   * Test `setSides(int length, int other)`:
+     * Sets `sideA` and `sideB` to `length`, and `sideC` to `other`.
+     * Verify that `setSides(20, 30)` produces an Isosceles triangle.
+   * Test `setSides(int length)`:
+     * Sets all three sides to `length`.
+     * Verify that `setSides(-15)` produces an Equilateral triangle with sides `15, 15, 15`.
+
+3. **Run the Full Test Suite Locally:**
    ```bash
-   mvn test -Dtest=Step2ParameterizedCalculationsTest
+   mvn test
    ```
-   🚨 **Notice that tests FAIL!** The automated tests have uncovered two critical bugs in the legacy `Triangle.java` code.
+   All tests across:
+   - `Step1TriangleClassificationTest`
+   - `Step2ParameterizedCalculationsTest`
+   - `Step3EdgeCasesAndCoverageTest`
+   must pass!
 
-2. **Diagnose and Fix Bug #1 (`getPerimeter()`):**
-   * Open [`src/main/java/testing/Triangle.java`](src/main/java/testing/Triangle.java).
-   * Look closely at `getPerimeter()`:
-     ```java
-     public int getPerimeter() {
-         return sideA + sideB + sideB; // 🚨 BUG! Adds sideB twice!
-     }
-     ```
-   * Fix it to properly add all three distinct sides:
-     ```java
-     return sideA + sideB + sideC;
-     ```
-
-3. **Diagnose and Fix Bug #2 (`getAverageLength()`):**
-   * Look closely at `getAverageLength()`:
-     ```java
-     public int getAverageLength() {
-         return sideA + sideB + sideC / 3; // 🚨 BUG! Precedence divides sideC first!
-     }
-     ```
-   * Fix the arithmetic precedence:
-     ```java
-     return (sideA + sideB + sideC) / 3;
-     ```
-
-4. **Verify both test suites locally:**
+4. **Commit, Merge & Push:**
    ```bash
-   mvn test -Dtest=Step1TriangleClassificationTest,Step2ParameterizedCalculationsTest
-   ```
-   Both test classes must now report `BUILD SUCCESS`!
-
-5. **Commit, Merge & Push:**
-   ```bash
-   git add src/main/java/testing/Triangle.java
-   git commit -m "fix: resolve perimeter calculation and average precedence bugs"
+   git add src/test/java/testing/Step3EdgeCasesAndCoverageTest.java
+   git commit -m "test: add boundary value analysis and edge case coverage tests"
    git checkout main
-   git merge feature/step2-bug-hunting
+   git merge feature/step3-edge-cases
    git push origin main
    ```
-6. Check GitHub Actions! Pull `main` when tests pass to unlock **Step 3**.
+5. Check your GitHub Actions tab. When tests pass, you will receive your **Lab 5 Completion Badge**!
