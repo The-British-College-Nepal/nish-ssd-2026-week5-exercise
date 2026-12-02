@@ -1,3 +1,4 @@
+
 package testing;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -5,67 +6,73 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-/**
- * Starter test suite for Step 1.
- * 
- * In Step 1, students will complete these tests to verify:
- * - Default, 1-param, and 3-param constructors
- * - isEquilateral(), isIsosceles(), and isScalene() classification
- * - Independent copy() cloning behavior
- * 
- * @author mdixon (adapted by Sudan Pudasaini)
- */
 @DisplayName("Step 1: Triangle Classification & Construction Tests")
 public class Step1TriangleClassificationTest {
 
+    // Checks that the default constructor creates a triangle with sides 1, 1, 1.
     @Test
-    @DisplayName("Default constructor creates an equilateral triangle with sides 1, 1, 1")
+    @DisplayName("Default constructor creates an equilateral triangle")
     void testDefaultConstructor() {
+
         Triangle tri = new Triangle();
 
-        assertTrue(tri.isEquilateral(), "Default triangle must be equilateral");
-        assertFalse(tri.isScalene(), "Default triangle must not be scalene");
-        assertFalse(tri.isIsosceles(), "Default triangle must not be isosceles");
+        assertTrue(tri.isEquilateral());
+        assertFalse(tri.isScalene());
+        assertFalse(tri.isIsosceles());
+
         assertEquals(1, tri.getSideA());
         assertEquals(1, tri.getSideB());
         assertEquals(1, tri.getSideC());
     }
 
+    // Checks that a single length is assigned to all three sides.
     @Test
-    @DisplayName("Single-length constructor creates equilateral triangle with matching sides")
+    @DisplayName("Single-length constructor creates an equilateral triangle")
     void testSingleLengthConstructor() {
+
         Triangle tri = new Triangle(10);
 
         assertTrue(tri.isEquilateral());
         assertFalse(tri.isScalene());
         assertFalse(tri.isIsosceles());
+
         assertEquals(10, tri.getSideA());
         assertEquals(10, tri.getSideB());
         assertEquals(10, tri.getSideC());
     }
 
+    // Checks whether the three-argument constructor classifies each triangle correctly.
     @Test
-    @DisplayName("Three-argument constructor correctly classifies Equilateral, Isosceles, and Scalene")
+    @DisplayName("Three-argument constructor correctly classifies triangles")
     void testThreeArgumentConstructor() {
+
+        // All three sides are equal.
         Triangle triEqui = new Triangle(10, 10, 10);
+
         assertTrue(triEqui.isEquilateral());
         assertFalse(triEqui.isScalene());
         assertFalse(triEqui.isIsosceles());
 
+        // Only two sides are equal.
         Triangle triIso = new Triangle(10, 10, 20);
+
         assertFalse(triIso.isEquilateral());
         assertFalse(triIso.isScalene());
         assertTrue(triIso.isIsosceles());
 
+        // All three sides are different.
         Triangle triScalene = new Triangle(10, 20, 30);
+
         assertFalse(triScalene.isEquilateral());
         assertTrue(triScalene.isScalene());
         assertFalse(triScalene.isIsosceles());
     }
 
+    // Checks that changing the order of the sides does not affect scalene classification.
     @Test
-    @DisplayName("isScalene correctly handles side order variations (permutation path testing)")
+    @DisplayName("isScalene handles different side orders")
     void testIsScalenePermutations() {
+
         Triangle tri1 = new Triangle(1, 2, 3);
         assertTrue(tri1.isScalene());
 
@@ -76,33 +83,50 @@ public class Step1TriangleClassificationTest {
         assertTrue(tri3.isScalene());
     }
 
+    // Checks all three possible combinations of two equal sides.
     @Test
-    @DisplayName("isIsosceles correctly handles different pairs of equal sides")
+    @DisplayName("isIsosceles handles different pairs of equal sides")
     void testIsIsoscelesPermutations() {
-        Triangle triAB = new Triangle(10, 10, 20); // A == B != C
+
+        // Side A and B are equal.
+        Triangle triAB = new Triangle(10, 10, 20);
         assertTrue(triAB.isIsosceles());
 
-        Triangle triBC = new Triangle(20, 10, 10); // B == C != A
+        // Side B and C are equal.
+        Triangle triBC = new Triangle(20, 10, 10);
         assertTrue(triBC.isIsosceles());
 
-        Triangle triAC = new Triangle(10, 20, 10); // A == C != B
+        // Side A and C are equal.
+        Triangle triAC = new Triangle(10, 20, 10);
         assertTrue(triAC.isIsosceles());
     }
 
+    // Checks that changing a copied triangle does not change the original.
     @Test
-    @DisplayName("copy() creates an independent deep clone without affecting the original")
+    @DisplayName("copy() creates an independent copy")
     void testCopyIndependence() {
+
         Triangle original = new Triangle(5, 5, 5);
+
+        // Create a copy of the original triangle.
         Triangle cloned = original.copy();
 
-        // Mutate clone
+        // Change the sides of the copied triangle.
         cloned.setSides(10, 20, 30);
 
-        // Original remains equilateral
+        // Check that the original triangle still has its original sides.
+        assertEquals(5, original.getSideA());
+        assertEquals(5, original.getSideB());
+        assertEquals(5, original.getSideC());
+
         assertTrue(original.isEquilateral());
         assertFalse(original.isScalene());
 
-        // Clone has updated scalene state
+        // Check that the copied triangle has the new side lengths.
+        assertEquals(10, cloned.getSideA());
+        assertEquals(20, cloned.getSideB());
+        assertEquals(30, cloned.getSideC());
+
         assertTrue(cloned.isScalene());
         assertFalse(cloned.isEquilateral());
     }
