@@ -3,105 +3,79 @@
 **The British College (Leeds Beckett University) · Sudan Pudasaini**
 
 ```
-Progress: [██████░░░░░░░░░░░░] Step 1 of 3 (In Progress)
+Progress: [████████████░░░░░░] Step 2 of 3 (In Progress)
 ```
 
 ---
 
-> [!IMPORTANT]
-> ### 🏷️ Repository Creation & Naming Convention
-> Before writing any code, you must create your own copy of this lab repository:
-> 1. Click the green **"Use this template"** ➡️ **"Create a new repository"** button at the top right of this page (or click **Fork**).
-> 2. **Owner:** Select **`The-British-College-Nepal`** (or your own GitHub account).
-> 3. **Repository Name:** You **MUST** strictly follow this exact naming format:
->    ```text
->    <your-name>-ssd-2026-week5-exercise
->    ```
->    * ✅ **Correct Examples:**
->      * `sudan-ssd-2026-week5-exercise`
->      * `crystal-ssd-2026-week5-exercise`
->      * `garima-ssd-2026-week5-exercise`
->      * `sujal-ssd-2026-week5-exercise`
->      * `roshan-ssd-2026-week5-exercise`
->    * ❌ **Incorrect Examples:** `week5`, `lab5`, `TestingLab`, `my-tests`.
-> 4. **Visibility:** Select **Public**.
-> 5. Click **"Create repository"**.
-> 6. Clone your newly created repository to your laptop/lab machine:
->    ```bash
->    git clone https://github.com/The-British-College-Nepal/<your-name>-ssd-2026-week5-exercise.git
->    cd <your-name>-ssd-2026-week5-exercise
->    ```
+## 🎉 Step 1 Completed!
+Great job! Your baseline constructor and classification tests are passing with full branch coverage.
 
 ---
 
-## 🎯 Welcome to Your Week 5 Interactive Lab!
+## 🌿 Branching for Step 2
 
-Welcome! In professional software systems, "it runs on my machine" is never acceptable. High-reliability systems depend on **automated unit testing, regression prevention, boundary analysis, and Test-Driven Development (TDD)**.
-
-In this interactive lab, you will work on the classic **Triangle Testing Problem** from the Leeds Beckett University curriculum:
-1. **Explore the System Under Test:** You are given [`Triangle.java`](src/main/java/testing/Triangle.java), which handles equilateral, isosceles, and scalene geometries.
-2. **Design an Automated Test Suite:** Use modern **JUnit 5** annotations (`@Test`, `@DisplayName`, `@ParameterizedTest`, `@CsvSource`).
-3. **Hunt Down Legacy Bugs:** Discover and fix planted arithmetic and precedence bugs using automated assertions.
-
-Just like GitHub Skills:
-1. Work in an isolated feature branch.
-2. Verify tests locally via Maven (`mvn test`).
-3. Merge into `main` and push to GitHub.
-4. GitHub Actions evaluates your suite and **automatically unlocks Step 2!**
-
----
-
-## 🌿 The Git Branching Rule for Week 5
-
-> [!IMPORTANT]
-> ### 📢 In-Lab Policy: Work in a Feature Branch!
-> Never commit directly to `main`. Create an isolated feature branch for Step 1, verify your tests locally, and merge into `main` only when ready.
-
-Open your terminal inside your cloned repository and switch to a new branch (or run `./start_exercise.sh`):
+Create your feature branch for Step 2:
 
 ```bash
-# 1. Ensure your local main is up to date
 git checkout main
 git pull origin main
-
-# 2. Create and switch to your Step 1 feature branch
-git checkout -b feature/step1-triangle-tests
-
-# 3. Confirm you are on your new branch (look for the * asterisk)
-git branch
+git checkout -b feature/step2-bug-hunting
 ```
 
 ---
 
-## 📝 Step 1: Triangle Construction & Classification Testing
+## 📝 Step 2: Parameterized Tests & Bug Hunting
 
-Open [`src/test/java/testing/Step1TriangleClassificationTest.java`](src/test/java/testing/Step1TriangleClassificationTest.java) and [`src/main/java/testing/Triangle.java`](src/main/java/testing/Triangle.java).
+Writing separate test methods for every numerical combination leads to bloated test suites. Modern JUnit 5 provides **Parameterized Tests** using `@ParameterizedTest` and `@CsvSource` to run a single test method across dozens of test fixtures.
 
-### Your Step 1 Tasks:
-1. **Inspect `Triangle.java`:**
-   * Understand the geometric rules:
-     * **Equilateral:** all 3 sides equal (`sideA == sideB && sideA == sideC`).
-     * **Isosceles:** exactly 2 sides equal.
-     * **Scalene:** all 3 sides distinct.
-2. **Review and Complete `Step1TriangleClassificationTest.java`:**
-   * Test the default constructor: verify it initializes sides to `1, 1, 1` (equilateral).
-   * Test single-argument constructor: verify `new Triangle(10)` creates equilateral sides `10, 10, 10`.
-   * Test three-argument constructor: verify proper classification of equilateral, isosceles, and scalene.
-   * Test path permutations: ensure `isScalene()` returns true regardless of side order (`[1, 2, 3]`, `[3, 2, 1]`, `[2, 3, 1]`).
-   * Test deep cloning: ensure modifying a `copy()` does not alter the original triangle.
-3. **Run tests locally:**
+Open [`src/test/java/testing/Step2ParameterizedCalculationsTest.java`](src/test/java/testing/Step2ParameterizedCalculationsTest.java).
+
+### Your Step 2 Tasks:
+
+1. **Run the Parameterized Tests against the existing code:**
    ```bash
-   mvn test -Dtest=Step1TriangleClassificationTest
+   mvn test -Dtest=Step2ParameterizedCalculationsTest
    ```
-4. **Commit, Merge & Push:**
+   🚨 **Notice that tests FAIL!** The automated tests have uncovered two critical bugs in the legacy `Triangle.java` code.
+
+2. **Diagnose and Fix Bug #1 (`getPerimeter()`):**
+   * Open [`src/main/java/testing/Triangle.java`](src/main/java/testing/Triangle.java).
+   * Look closely at `getPerimeter()`:
+     ```java
+     public int getPerimeter() {
+         return sideA + sideB + sideB; // 🚨 BUG! Adds sideB twice!
+     }
+     ```
+   * Fix it to properly add all three distinct sides:
+     ```java
+     return sideA + sideB + sideC;
+     ```
+
+3. **Diagnose and Fix Bug #2 (`getAverageLength()`):**
+   * Look closely at `getAverageLength()`:
+     ```java
+     public int getAverageLength() {
+         return sideA + sideB + sideC / 3; // 🚨 BUG! Precedence divides sideC first!
+     }
+     ```
+   * Fix the arithmetic precedence:
+     ```java
+     return (sideA + sideB + sideC) / 3;
+     ```
+
+4. **Verify both test suites locally:**
    ```bash
-   git add src/test/java/testing/Step1TriangleClassificationTest.java
-   git commit -m "test: implement baseline Triangle classification and construction tests"
+   mvn test -Dtest=Step1TriangleClassificationTest,Step2ParameterizedCalculationsTest
+   ```
+   Both test classes must now report `BUILD SUCCESS`!
+
+5. **Commit, Merge & Push:**
+   ```bash
+   git add src/main/java/testing/Triangle.java
+   git commit -m "fix: resolve perimeter calculation and average precedence bugs"
    git checkout main
-   git merge feature/step1-triangle-tests
+   git merge feature/step2-bug-hunting
    git push origin main
    ```
-5. Check GitHub Actions! Pull `main` when tests pass to reveal **Step 2**.
-   ```bash
-   git pull origin main
-   ```
+6. Check GitHub Actions! Pull `main` when tests pass to unlock **Step 3**.
